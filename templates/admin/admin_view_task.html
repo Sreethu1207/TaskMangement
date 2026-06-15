@@ -1,0 +1,29 @@
+{% extends 'admin/admin_dashboard.html' %}
+{% block content %}
+<table class="table table-hover">
+    <tr>
+        <th>Sl.No</th>
+        <th>User</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th></th>
+        <th></th>
+        <th></th>
+    </tr>
+    {% for i in data %}
+    <tr>
+
+        <td>{{forloop.counter}}</td>
+        <td>{{i.user}}</td>
+        <td>{{i.title}}</td>
+        <td>
+            {% if i.completed == False %}
+            <p>Not completed</p>
+            {% else %}
+            <p>Completed</p>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

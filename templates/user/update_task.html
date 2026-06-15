@@ -1,0 +1,21 @@
+{% extends 'user/user_dashboard.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div style="width:700px;">
+    <h2 class="card-title">Add Task</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="w-100">
+                {{ form|crispy }}
+            </div>
+            <button type="submit" class="btn btn-outline-primary mt-3">
+                Submit
+            </button>
+        </form>
+    {% for message in messages %}
+    <div class="alert alert-danger" role="alert">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
